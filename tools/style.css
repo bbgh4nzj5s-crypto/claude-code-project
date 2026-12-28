@@ -1,0 +1,48 @@
+/* ===== わかりやすいホーム・保存 ===== */
+.ph{gap:14px}
+.ph-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:end;min-height:158px;border-radius:24px;overflow:hidden;background:#fbdcea;border:3px solid #ffffff;box-shadow:0 0 0 1.5px #f2bfd6,0 5px 0 1px #f0c4d9}
+.ph-htx{align-self:center;padding:14px 0 14px 16px;position:relative;z-index:1}
+.ph-htx p{margin:0 0 6px;font-size:13px;font-weight:700;color:#8f4a70;overflow-wrap:anywhere}
+.ph-htx b{display:block;font-size:22px;line-height:1.4;font-weight:900;color:#c23a7c}
+.ph-art{width:100%;height:auto;align-self:start;margin-top:6px;display:block}
+.ph-art path{stroke-linecap:round;stroke-linejoin:round}
+.ph-art .rail{fill:none;stroke:#c98aa9;stroke-width:4}
+.ph-art .hk path{fill:none;stroke:#b06a8d;stroke-width:2.5}
+.ph-art .d1{fill:#f6c5dc}.ph-art .d3{fill:#f9d3e4}.ph-art .d2{fill:#ec74ae}
+.ph-art .fr{fill:none;stroke:#ffffff;stroke-width:4}.ph-art .belt{fill:#ffffff}.ph-art .bow{fill:#c23a7c}
+.ph-resume{background:#ffffff;border:1.5px solid #f2c6dc;border-radius:22px;padding:14px;box-shadow:0 4px 0 #f3d3e2}
+.ph-resume h3{margin:0 0 10px;font-size:16px;color:#6b3557}
+.ph-rbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ph-rb{min-height:48px;padding:7px 6px;border-radius:16px;border:2px solid #f2c6dc;background:#ffffff;color:#6b3557;font:inherit;font-size:13px;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:0 3px 0 #f3d3e2}
+.ph-rb small{display:block;font-size:11px;font-weight:600;color:#96607e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-rb.main{grid-column:1/-1;border:0;background:#d43f82;color:#ffffff;font-size:15px;box-shadow:0 3px 0 #a82a63}
+.ph-rb.main small{color:#ffffff}
+.ph-rb:active{transform:translateY(2px);box-shadow:none}
+.pccl-short{margin:11px 0 0;font-size:12px;line-height:1.55;color:#8a5a75}
+.ph-qa{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.ph-qa button{align-content:center;min-height:118px;gap:5px;padding:12px 6px;border-radius:22px;font-size:15px;box-shadow:0 4px 0 #f3d3e2}
+.ph-qa button small{font-size:11.5px;font-weight:600;color:#8a5a75}
+.ph-qa .ph-ic{width:52px;height:52px;padding:11px}
+.ph-sec h3{font-size:16px}.ph-sec button{font-size:13px;min-height:44px}
+.pt-save{display:none;position:absolute;right:52px;top:50%;transform:translateY(-50%);min-height:34px;padding:0 11px;border-radius:17px;border:1.5px solid #efb9d0;background:#ffffff;color:#6b3557;font:inherit;font-size:12px;font-weight:800;cursor:pointer;z-index:2}
+#main-screen:has(.ph) .pt-save{display:block}
+.bottom-nav .nav-icon{display:grid;place-items:center;height:22px}
+.bottom-nav .nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.main-screen .bottom-nav{height:calc(62px + env(safe-area-inset-bottom))}
+.main-screen .nav-button{font-size:10.5px;gap:2px}
+.pcbk2 .pcbk-go,.ph-inst .pcbk-go{min-height:48px;margin-top:8px}
+.pcbk2 .pcbk-go:not(.pcbk-file),.ph-inst .pcbk-go:not(.pcbk-file){background:#d43f82;box-shadow:0 3px 0 #a82a63}
+.pcbk2 .pcbk-meta{margin:0;line-height:1.6;color:#8a5a75!important}
+.pcbk2 .pcbk-note{color:#806878!important}
+.pcbk-sec .pcbk-line{margin:10px 0 0;white-space:pre-line;font-weight:700;color:#a83269;overflow-wrap:anywhere}
+.pcbk-sec .pcbk-line:empty{margin:0}
+.pcbk-sec .pcbk-ok{color:#1f7a5a}
+.pcbk-sec .pcbk-note.pcbk-line{font-weight:500}
+.pcbk-sec .pcbk-warn{color:#b3264f}
+.ph-inst .pcvr-box{overflow-y:auto;max-height:90vh}
+.ph-steps{margin:12px 0 4px;padding-left:24px;font-size:14px;line-height:1.7;color:#5e3a50}
+.ph-steps li{margin-bottom:9px}.ph-steps li::marker{font-weight:800;color:#c23a7c}
+.ph-steps small{display:block;font-size:12px;color:#8a5a75}
+.ph-url{margin:8px 0 0;font-size:12px;color:#8a5a75;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;text-align:center}
+.ph-rb.main~.ph-rb:last-child:nth-child(even){grid-column:1/-1}
+.pcbk2 .pcvr-h,.ph-inst .pcvr-h{position:sticky;top:-12px;z-index:3;background:#ffffff;margin:-12px -16px 0;padding:12px 16px 8px}

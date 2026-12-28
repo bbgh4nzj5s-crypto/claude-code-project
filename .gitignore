@@ -1,0 +1,6 @@
+new.html
+node_modules/
+.env*
+*.zip
+*.png
+__pycache__/
