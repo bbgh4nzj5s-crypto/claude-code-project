@@ -14,15 +14,21 @@
    await retry(()=>metaRef().set({v:1,rev,wipe:rev,at:Date.now(),coords:0,images:0,keys:{}}));
    for(const k of Object.keys(st))delete st[k];
    Object.assign(st,{hashes:{},map:{},rev,wipe:rev,at:Date.now(),purge:true});saveSt();
-   for(const [k,n] of Object.entries(meta?.keys||{}))for(let i=0;i<n;i++)await retry(()=>db.doc(base+'/'+docId(k,i)).delete()).catch(()=>{});
+   const docs=Object.entries(meta?.keys||{}).flatMap(([k,n])=>Array.from({length:n},(_,i)=>docId(k,i)));
+   await pool(docs,6,d=>retry(()=>db.doc(base+'/'+d).delete()).catch(()=>{}));
   }catch(e){busy=false;throw e}
   /* 読みこみ直すまで busy のまま（消したデータをもう一度送らない） */
  }
- /* いらなくなった画像を消す。途中で閉じても、次に開いたときに続きから */
- async function purge(show){
+ /* いらなくなった画像を、裏で少しずつ消す。待たずにアプリを使える。途中で閉じても、次に開いたとき続きから */
+ let left=0;
+ async function purge(){
   if(!as||!st.purge)return;
-  const keep=new Set(Object.values(st.map)),ids=((await as.list()).assets||[]).map(a=>a.id).filter(id=>id&&!keep.has(id));
-  let i=0,bad=0;
-  await pool(ids,4,async id=>{try{await retry(()=>as.delete(id))}catch(_){bad++}i++;if(show&&(i%10===0||i===ids.length))show('クラウドの画像を消しています… '+i+'/'+ids.length+'\n途中で閉じても、次に開いたとき続きから消します')});
+  while(busy)await sleep(500);
+  /* 一覧をとる間だけ保存を止める。あとから送った画像は一覧に入らないので消えない */
+  busy=true;let ids;
+  try{const keep=new Set(Object.values(st.map));ids=((await as.list()).assets||[]).map(a=>a.id).filter(id=>id&&!keep.has(id))}finally{busy=false}
+  let bad=0;left=ids.length;
+  await pool(ids,6,async id=>{try{await retry(()=>as.delete(id))}catch(_){bad++}left--;if(left%10===0)paintAll()});
   if(!bad){st.purge=false;saveSt()}
+  paintAll();refreshUsage();
  }

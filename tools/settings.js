@@ -70,9 +70,8 @@
     for(const k of Object.keys(pcBackup.allKeys()))if(k!=='pricoletta_tut_done_v1')pcStorage.removeItem(k);
     pcStorage.removeItem('pricoletta_backup_last_v1');
     await pcBackup.clearImages();
-    await pcCloud.purge(say);
    }
-   say('リセットしました。画面を読みこみ直します…');setTimeout(()=>location.reload(),700);
+   say(what==='all'?'リセットしました。クラウドの画像は、このあと裏で消します。\n画面を読みこみ直します…':'リセットしました。画面を読みこみ直します…');setTimeout(()=>location.reload(),700);
   }catch(e){
    document.getElementById('st-wait')?.remove();
    content.querySelectorAll('.st button,.st input').forEach(x=>x.disabled=false);

@@ -44,7 +44,7 @@ a=t.index("   const ids=Object.keys(map);let i=0,miss=0;");b=t.index("   const n
 t=t[:a]+t[b:]
 rep("st.map=map;st.rev=meta.rev;","st.map=map;st.restoring=true;st.rev=meta.rev;")
 a=t.index("   const chk=await B.checkImages();\n   show('もどしました：");b=t.index("  }catch(e){\n   show('もどせませんでした：",a)
-t=t[:a]+"   show('もどしました：コーデ'+(meta.coords|0)+'件\\n画像は、使いながら少しずつもどします。');\n   setTimeout(()=>location.reload(),900);\n"+t[b:]
+t=t[:a]+"   show('もどしました：コーデ'+(meta.coords|0)+'件\\n画像は、使いながら少しずつもどします。',100,'読み込みが終わりました');\n   setTimeout(()=>location.reload(),Math.max(1200,4000-(Date.now()-t0)));\n"+t[b:]
 a=t.index("   const c=await B.checkImages(),k=healable(c.missing);if(!k)return;");b=t.index("   if(!n)return;",a)
 t=t[:a]+R('cloud-heal.js')+t[b:]
 
@@ -54,9 +54,15 @@ for c in ('pcvb-entry','pcbk-entry'):
     rep("  const set=content.querySelector('.pc-app-settings');if(!set||set.querySelector('."+c+"'))return;","  return;const set=null;")
 rep("${pickHtml(st.c,'data-pcrtheme-pick')}","<div class=\"st-sw\" data-pcr-notheme>${COLORS.map(([c,n])=>`<button type=\"button\" data-pcrtheme-c=\"${c}\" style=\"background:${c}\" aria-label=\"${n}\" aria-pressed=\"${c===st.c}\"></button>`).join('')}</div>${pickHtml(st.c,'data-pcrtheme-pick')}")
 rep(" window.pcBackup={"," const clearImages=()=>db('readwrite',s=>{s.clear()});\n window.pcBackup={clearImages,")
+a=t.index(" function overlay(){\n  let o=document.getElementById('pccl-ov');");b=t.index(" async function restoreFrom(meta){",a)
+t=t[:a]+R('cloud-overlay.js')+t[b:]
+rep("   show('データを読んでいます…');\n   const keys=await readKeys(meta);","   const t0=Date.now();show('コーデのデータを読んでいます…',5);\n   const keys=await readKeys(meta,pc=>show('コーデのデータを読んでいます…',5+pc*.9));")
+rep("async function readKeys(meta){\n  const keys={};","async function readKeys(meta,step){\n  const keys={},all=Object.values(meta.keys||{}).reduce((a,n)=>a+n,0);let got=0;")
+rep("s+=d.data().s||''}","s+=d.data().s||'';got++;if(step)step(got/all*100)}")
+rep("  if(status)return status;\n","  if(left>0)return '前の画像を裏で消しています（のこり'+left+'枚）。そのまま使えます。';\n  if(status)return status;\n")
 rep(" /* ---- はじめる ---- */\n",R('cloud-wipe.js')+" /* ---- はじめる ---- */\n")
 rep("window.pcCloud={paint,","window.pcCloud={paintAll,wipe,purge,paint,")
-rep("  await autoHeal();\n  sync(!meta);","  await autoHeal();\n  await purge().catch(()=>{});\n  sync(!meta);")
+rep("  await autoHeal();\n  sync(!meta);","  await autoHeal();\n  sync(!meta);\n  purge().catch(()=>{});")
 rep("if(m&&st.next&&m.rev===st.next)st.rev=st.next;","if(m&&st.next&&m.rev===st.next)st.rev=st.next;if(m&&(m.wipe||'')!==(st.wipe||'')){st.map={};st.hashes={};st.wipe=m.wipe||''}")
 rep("set({v:1,rev,at:Date.now(),coords:rowsOf(keys)","set({v:1,rev,wipe:st.wipe||'',at:Date.now(),coords:rowsOf(keys)")
 # はじめての案内：いつでもスキップ。一度出したら、もう自動では出さない

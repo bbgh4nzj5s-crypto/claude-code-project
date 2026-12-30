@@ -26,12 +26,12 @@ const S=x=>JSON.stringify(x);
  for(let i=0;i<48&&!(JSON.parse(docs.get('data/users/u1/meta')||'{}').coords===1);i++)await p.waitForTimeout(250);
  ok('クラウドへ自動で届く 画像'+blobs.size,JSON.parse(docs.get('data/users/u1/meta')||'{}').coords===1&&blobs.size>0);
  ok('エラーなし '+p.errs,!p.errs.length);await c.close();
- const y=await ctx(b,true);await y.p.goto(U);await y.p.waitForTimeout(4000);s=await st(y.p);ok('空の端末に自動でもどる '+S(s),s.n===1&&!s.miss);
+ const y=await ctx(b,true);await y.p.goto(U);await y.p.locator('#pccl-ov').waitFor();ok('読み込み中に「おねがい」が出る',await y.p.locator('#pccl-ov .notice').isVisible());if(process.env.SHOT)await y.p.screenshot({path:process.env.SHOT});await y.p.waitForTimeout(6500);s=await st(y.p);ok('空の端末に自動でもどる '+S(s),s.n===1&&!s.miss);
  await y.p.reload();await y.p.waitForTimeout(1500);ok('次に開いたとき、復元は出ない',!await y.p.locator('#pccl-ov').count());await y.c.close();
  // 画像が多い（2000枚）ときに、復元の途中で閉じる
  {const P='data/users/u1/',m=JSON.parse(docs.get(P+'meta')),k=[...docs.keys()].find(x=>x.includes('__images')),d=JSON.parse(docs.get(k)),map=JSON.parse(d.s),v=Object.values(map)[0];
  for(let i=0;i<2000;i++)map['0a1b2c3d-1111-4222-8333-'+String(i).padStart(12,'0')]=v;const s=JSON.stringify(map);let n=0;for(;n*50000<s.length;n++)docs.set(k.replace(/~\d+$/,'~'+n),JSON.stringify({k:'__images',n,s:s.slice(n*50000,(n+1)*50000)}));m.keys.__images=n;docs.set(P+'meta',JSON.stringify(m))}
- slow=100;const z=await ctx(b,true);await z.p.goto(U);await z.p.locator('#pccl-ov').waitFor();await z.p.waitForTimeout(2500);await z.p.close();
+ slow=100;const z=await ctx(b,true);await z.p.goto(U);await z.p.locator('#pccl-ov').waitFor();await z.p.waitForTimeout(5800);await z.p.close();
  const q=await z.c.newPage();await q.goto(U);await q.waitForTimeout(1500);s=await st(q);ok('画像の途中で閉じても、コーデは残る '+S(s),s.n===1);ok('開き直しても復元の画面が出ない',!await q.locator('#pccl-ov').count());
  const h=()=>q.evaluate(async()=>(await pcBackup.imageIds()).size);const h1=await h();slow=0;let h2=0;for(let i=0;i<80&&(h2=await h())<2001;i++)await q.waitForTimeout(250);ok('画像は続きから全部もどる '+h1+'→'+h2,h2>=2001);
  await z.c.close();
