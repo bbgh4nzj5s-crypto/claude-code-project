@@ -31,7 +31,11 @@
   const say=t=>{(where||st).textContent=t};
   const busy=on=>me.querySelectorAll('.pcbk-go,input').forEach(b=>{b.disabled=on;b.classList.toggle('pcbk-busy',on)});
   const sizeText=b=>b<1048576?Math.max(1,Math.round(b/1024))+'KB':(b/1048576).toFixed(1)+'MB';
-  const errText=err=>{const c=err&&err.code;return c==='declined'?'保存をやめました。もう一度②を押すと、つづけられます。':c==='rate_limited'?'少し待ってから、もう一度押してください。':c==='host_unavailable'?'このアプリの中では保存できません。ブラウザ(Safari)で開いてから保存してください。':'保存できませんでした：'+(err?.message||err)};
+  const NOSAVE='この開き方では、バックアップファイルを保存できません。登録したデータは、この端末の中だけにあります。ブラウザのデータを消すともどせないので、気をつけてね。';
+  const errText=err=>{const c=err&&err.code;return c==='no_save'?'⚠ 保存できていません。'+NOSAVE:c==='declined'?'保存をやめました。もう一度②を押すと、つづけられます。':c==='rate_limited'?'少し待ってから、もう一度押してください。':c==='host_unavailable'?'このアプリの中では保存できません。ブラウザ(Safari)で開いてから保存してください。':'保存できませんでした：'+(err?.message||err)};
+  /* 公開リンクから開いた人は、ファイルを保存できない。先に伝える */
+  if(window.claude?.use&&window.pcCloud?.owner()===false)Promise.resolve(window.claude.use('downloads')).catch(()=>null).then(d=>{
+   if(d||sh!==me)return;const b=me.querySelector('[data-k=save]');if(b)b.hidden=true;step2.replaceChildren();line(step2,'pcbk-warn').textContent='⚠ '+NOSAVE});
   /* ① 作る → ② 保存する。画像が多いときは、1つ保存するたびに次のファイルを作る */
   let plan=null,done=0,part=null,files=null;
   const line=(box,cls)=>{const p=document.createElement('p');p.className='pcbk-line '+(cls||'');box.append(p);return p};

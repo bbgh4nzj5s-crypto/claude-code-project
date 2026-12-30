@@ -15,8 +15,9 @@
  const grp=(t,...r)=>'<h4 class="st-h">'+t+'</h4><div class="st-g">'+r.join('')+'</div>';
  const card=(t,h)=>'<section class="pc-app-settings-section"><h3>'+t+'</h3>'+h+'</section>';
  const theme=()=>{const c=pcrTheme.get().c;return (pcrTheme.colors().find(x=>x[0]===c)||['','えらんだ色'])[1]};
+ const own=()=>{try{return pcCloud.owner()!==false}catch(_){return false}};
  let what='view';
- const WHAT={view:['設定だけ','テーマや表示を最初にもどす。コーデや名前は消えません'],album:['きせかえアルバムだけ','保存したきせかえとブックを消す。登録したコーデは消えません'],all:['すべてのデータ','コーデ・画像・アルバム・設定を、この端末とクラウドから消します']};
+ const WHAT={view:['設定だけ','テーマや表示を最初にもどす。コーデや名前は消えません'],album:['きせかえアルバムだけ','保存したきせかえとブックを消す。登録したコーデは消えません'],all:['すべてのデータ','コーデ・画像・アルバム・設定を、全部消します']};
  const P={
   list:['設定','',()=>grp('プロフィール',row('name','あなたの名前','',get('pricoletta_user_name')||'未設定',go('name')))+
    grp('見た目',row('color','テーマカラー','',theme(),go('theme')),row('list','コーデ一覧の表示','全身画像がないときの表示','',go('view')))+
@@ -34,14 +35,14 @@
    grp('機種変更',row('phone','新しい端末に引き継ぐ','手順を順番に案内','',go('move')))+
    grp('リセット',row('trash','データをリセット','消すものを選べます','',go('reset'),'red'))],
   move:['新しい端末に引き継ぐ','data',()=>card('① 今の端末で','<p class="st-t">バックアップを保存します。保存先は、新しい端末からも開けるiCloud Driveがおすすめです。</p><button type="button" class="st-go" data-st-bk="save">バックアップを保存</button>')+
-   card('② 新しい端末で','<p class="st-t">同じClaudeアカウントで、このアプリを開きます。クラウドに保存ずみなら、自動でもどります。</p>')+
-   card('③ もどらないとき','<p class="st-t">新しい端末で「ファイルから復元」を押して、①のファイルを選びます。</p><button type="button" class="st-go sub" data-st-bk="load">ファイルから復元</button>')+
+   card('② 新しい端末で','<p class="st-t">'+(own()?'同じClaudeアカウントで、このアプリを開きます。クラウドに保存ずみなら、自動でもどります。':'このアプリを開きます。')+'</p>')+
+   card(own()?'③ もどらないとき':'③ データをもどす','<p class="st-t">新しい端末で「ファイルから復元」を押して、①のファイルを選びます。</p><button type="button" class="st-go sub" data-st-bk="load">ファイルから復元</button>')+
    card('④ 最後に','<p class="st-t">コーデの件数と画像を確認します。確認できるまで、今の端末のデータは消さないでね。</p>')],
   reset:['データをリセット','data',()=>card('なにをリセットする？','<div role="radiogroup" aria-label="リセットするもの">'+Object.entries(WHAT).map(([k,[t,s]])=>'<button type="button" class="st-op" role="radio" aria-checked="'+(k===what)+'" data-st-what="'+k+'"><i></i><span><b>'+t+'</b><small>'+s+'</small></span></button>').join('')+'</div>')+
    card('消す前に、バックアップ','<p class="st-t">リセットしたデータは、バックアップがないともどせません。</p><button type="button" class="st-go sub" data-st-bk="save">先にバックアップを保存</button>')+
    '<button type="button" class="st-go red" data-st="confirm">確認へすすむ</button><p class="st-c">まだ消えません。次の画面でもう一度確認します</p>'],
   confirm:['データをリセット','reset',()=>{
-   const li=what==='view'?['テーマカラー・スタイル・明るさ','一覧の表示や並び方','登録画面の設定（番号の続き・振る順など）']:what==='album'?['保存したきせかえ '+len(LOOKS)+'件','アルバムのブック']:['登録したコーデ '+len(RECS)+'件と、その画像・QR','きせかえアルバム '+len(LOOKS)+'件','名前・テーマなどの設定','クラウドに保存したデータ'];
+   const li=what==='view'?['テーマカラー・スタイル・明るさ','一覧の表示や並び方','登録画面の設定（番号の続き・振る順など）']:what==='album'?['保存したきせかえ '+len(LOOKS)+'件','アルバムのブック']:['登録したコーデ '+len(RECS)+'件と、その画像・QR','きせかえアルバム '+len(LOOKS)+'件','名前・テーマなどの設定',...(own()?['クラウドに保存したデータ']:[])];
    return card(what==='all'?'本当に、すべて消しますか？':'「'+WHAT[what][0]+'」をリセットしますか？','<p class="st-t">'+(what==='view'?'最初にもどるもの':'消えるもの')+'</p><ul class="st-ul">'+li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
     (what==='view'?'':'<label class="st-op"><input type="checkbox" id="st-ok"><span><b>もどせないことを確認しました</b><small>チェックすると、下のボタンが押せます</small></span></label>'))+
    '<button type="button" class="st-go sub" data-st="reset">やめる</button><button type="button" class="st-go red" id="st-run"'+(what==='view'?'':' disabled')+'>'+(what==='all'?'すべて消す':'リセットする')+'</button><p class="st-c" id="st-msg" role="status"></p>'}]
@@ -65,13 +66,13 @@
     if(v){delete v.numCont;delete v.numOrder;delete v.openFields;pcStorage.setItem(K,JSON.stringify(v))}
    }else if(what==='album')ALBUM.forEach(k=>pcStorage.removeItem(k));
    else{
-    say('クラウドを消しています…');await pcCloud.wipe();
+    if(own())say('クラウドを消しています…');await pcCloud.wipe();
     say('この端末のデータを消しています…');
     for(const k of Object.keys(pcBackup.allKeys()))if(k!=='pricoletta_tut_done_v1')pcStorage.removeItem(k);
     pcStorage.removeItem('pricoletta_backup_last_v1');
     await pcBackup.clearImages();
    }
-   say(what==='all'?'リセットしました。クラウドの画像は、このあと裏で消します。\n画面を読みこみ直します…':'リセットしました。画面を読みこみ直します…');setTimeout(()=>location.reload(),700);
+   say(what==='all'&&own()?'リセットしました。クラウドの画像は、このあと裏で消します。\n画面を読みこみ直します…':'リセットしました。画面を読みこみ直します…');setTimeout(()=>location.reload(),700);
   }catch(e){
    document.getElementById('st-wait')?.remove();
    content.querySelectorAll('.st button,.st input').forEach(x=>x.disabled=false);

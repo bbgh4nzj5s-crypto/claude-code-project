@@ -26,6 +26,7 @@ node tests/home-backup.js "$PWD/new.html" /tmp/out   # 先にこちら（bk.zip 
 node tests/split-embed.js "$PWD/new.html" /tmp/out
 node tests/autosave.js new.html 写真.png   # 自動保存とクラウド（模擬）
 node tests/settings.js new.html /tmp/out   # 設定・リセット・はじめての案内
+node tests/visitor.js new.html /tmp/out   # 公開リンクから開いた人・ふつうのWebサイト
 ```
 
 `split-embed.js` の「空の端末へ復元」は、ファイルを直接開くとブラウザが保存領域を失い、失敗することがあります（元の版でも同じ）。

@@ -18,7 +18,7 @@
     const s=document.createElement('div');s.className='pcvr ph-inst';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','ホーム画面から使う');
     s.innerHTML=`<div class="pcvr-bg"></div><div class="pcvr-box"><div class="pcvr-h"><button type="button" data-i="x">とじる</button><h3>ホーム画面から使う</h3><span class="pcbk-sp"></span></div>
       <ol class="ph-steps"><li>先に「データの保存・復元」でバックアップを作って、「ファイル」に保存する。</li>
-      <li>${url?'下の「アプリのURLをコピー」を押して、iPhoneのSafariのアドレス欄にはりつけて開く。':'このアプリをiPhoneのSafariで開く。'}<small>ログインを求められたら、いつものClaudeのアカウントでログインしてね。</small></li>
+      <li>${url?'下の「アプリのURLをコピー」を押して、iPhoneのSafariのアドレス欄にはりつけて開く。':'このアプリをiPhoneのSafariで開く。'}${window.pcCloud?.owner()?'<small>ログインを求められたら、いつものClaudeのアカウントでログインしてね。</small>':''}</li>
       <li>共有ボタン（□↑）→「ホーム画面に追加」→「追加」。<small>「Webアプリとして開く」があるときはオン。</small></li>
       <li>ホーム画面にできたアイコンから開く。</li></ol>
       <p class="pcbk-first">はじめて開いたときにデータが見えなくても、消えたわけではありません。Safariとホーム画面では、保存場所が分かれることがあります。「データの保存・復元」から、さっきのファイルを選んでね。</p>
