@@ -83,3 +83,12 @@
 .pccl-bar{height:8px;border-radius:9px;background:#fbdcea;margin:13px 6px 0;overflow:hidden}.pccl-bar i{display:block;height:100%;width:0;background:#d43f82;border-radius:9px;transition:width .3s}
 #pccl-ov .notice{margin:0}#pccl-ov .notice p{color:#6b4a5c;white-space:normal}
 #pccl-ov .notice-main{font-size:15px;margin:0 0 10px}#pccl-ov .notice-small{font-size:12.5px;margin:8px 0 0;font-weight:400}#pccl-ov .notice-small.emphasis{font-weight:700}
+/* ===== ユーザー名 ===== */
+.pt-lab{align-self:stretch;margin:16px 6px 0;text-align:left;font-size:13px;font-weight:700;color:#6b2f4a}
+.pt-lab em{font-style:normal;font-weight:700;color:#d43f82}
+.pt-lab+.pt-name{margin-top:6px}
+.pt-at{position:relative;width:100%;margin-top:6px}.pt-at>span{position:absolute;left:20px;top:0;line-height:52px;font-size:17px;font-weight:800;color:#c23a7c;pointer-events:none}
+.pt-at .pt-name{margin:0;text-align:left;padding-left:42px}
+.pt-err{align-self:stretch;min-height:20px;margin:8px 6px 0;text-align:left;font-size:13px;line-height:1.5;color:#8a5a75}.pt-at:has([aria-invalid])+.pt-err{color:crimson;font-weight:700}
+.st .pt-at .field{padding-left:36px}.st .pt-at>span{left:14px}.st .pt-err{margin:8px 2px 0}
+.pcr-tag.uid{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);max-width:90%;overflow:hidden;background:#ffffff;color:#c23a7c;font-weight:800}

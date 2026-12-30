@@ -7,7 +7,7 @@ await c.route(/^https?:/,async r=>{const u=r.request().url();if(u.startsWith(U+'
  return u===U?r.fulfill({contentType:'text/html',body:fs.readFileSync(F)}):r.abort()});
 await c.exposeFunction('__db',(op,p,v)=>{if(op==='get')return docs.has(p)?JSON.parse(docs.get(p)):null;if(op==='set')docs.set(p,JSON.stringify(v));else docs.delete(p)});
 await c.exposeFunction('__up',async b64=>{await new Promise(x=>setTimeout(x,upSlow));const id='b'+(++nb);blobs.set(id,Buffer.from(b64,'base64'));return id});
-await c.addInitScript(cl=>{localStorage.pcx_tut_done='1';if(!cl)return;
+await c.addInitScript(cl=>{localStorage.pcx_tut_done='1';localStorage.pricoletta_user_id_v1='test_user';if(!cl)return;
  const db={doc:p=>({get:async()=>{const v=await __db('get',p);return{exists:!!v,data:()=>v}},set:v=>__db('set',p,v),delete:()=>__db('del',p)})};
  const assets={upload:async b=>{const u=new Uint8Array(await b.arrayBuffer());let s='';for(const x of u)s+=String.fromCharCode(x);return{id:await __up(btoa(s))}},list:async()=>({usage:null})};
  window.claude={use:async n=>({db,assets,user:{isOwner:async()=>true,id:async()=>'u1'}})[n]||null}},cloud);

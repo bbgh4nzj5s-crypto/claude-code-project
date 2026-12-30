@@ -6,7 +6,7 @@ await c.route(/^https?:/,r=>{const u=r.request().url();return u===U?r.fulfill({c
 if(kind!=='site')await c.addInitScript(()=>{window.claude={use:async()=>null}});
 const p=await c.newPage();p.setDefaultTimeout(5000);let dl=0;p.on('download',()=>dl++);const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(U);const f=p.frame({url:U+'app'});
 ok(kind+' 最初の画面に、もうない機能の文がない',!/引き継ぎを設定|Claude/.test(await f.locator('#title-screen').innerText()));
-await f.locator('#start-button').click();await p.waitForTimeout(800);await f.locator('[data-pt=ob-skip]').click();
+await f.locator('#start-button').click();await p.waitForTimeout(800);await f.locator('[data-pt=ob-skip]').click();await f.locator('#pt-uid').fill('test_user');await f.locator('[data-pt=ob-next]').click();
 await f.evaluate(()=>{localStorage.pricoletta_records_v2='[{"id":"r1","name":"a","type":"separate","items":{}}]'});
 let txt='';for(const path of [['data'],['data','move'],['data','reset']]){await f.locator('.pt-gear').click();for(const x of path)await f.locator(`.st [data-st=${x}]`).first().click();txt+=await f.locator('.st').innerText()}
 await f.locator('[data-st-what=all]').click();await f.locator('.st [data-st=confirm]').click();txt+=await f.locator('.st').innerText();ok(kind+' 設定にクラウドの話が出ない',!/クラウド|claude/i.test(txt));

@@ -19,12 +19,13 @@
  let what='view';
  const WHAT={view:['設定だけ','テーマや表示を最初にもどす。コーデや名前は消えません'],album:['きせかえアルバムだけ','保存したきせかえとブックを消す。登録したコーデは消えません'],all:['すべてのデータ','コーデ・画像・アルバム・設定を、全部消します']};
  const P={
-  list:['設定','',()=>grp('プロフィール',row('name','あなたの名前','',get('pricoletta_user_name')||'未設定',go('name')))+
+  list:['設定','',()=>grp('プロフィール',row('tag','ユーザー名','QRコードに入る名前','@'+pcUserId.get(),go('uid')),row('name','あなたの名前','',get('pricoletta_user_name')||'未設定',go('name')))+
    grp('見た目',row('color','テーマカラー','',theme(),go('theme')),row('list','コーデ一覧の表示','全身画像がないときの表示','',go('view')))+
    grp('登録',row('edit','登録と編集','番号の続き・振る順・開いておく項目','',go('reg')),row('star','レア度の名前','','',go('rarity')),row('tag','シリーズ・タグの管理','','',go('names')),row('link','色違いをまとめてつなぐ','','','data-pcvb-open'),row('plus','そのほかの登録方法','','','data-pt-more'))+
    grp('データ',row('data','データの保存・引き継ぎ','バックアップ・復元・機種変更・リセット','',go('data')))+
    grp('ヘルプ',row('help','使い方をもう一度見る','','','data-pt-replay'))],
   name:['あなたの名前','list',()=>card('名前','<p class="pc-app-settings-note">ホームで、この名前で呼びます。入力すると自動で保存されます。</p><input class="field" id="pt-set-name-in" maxlength="20" value="'+E(get('pricoletta_user_name')||'')+'" placeholder="なまえ" aria-label="あなたの名前">')],
+  uid:['ユーザー名','list',()=>card('ユーザー名','<p class="st-t">QRコードに入る名前です。変えると、登録ずみのQRも全部新しい名前で表示されます。</p><div class="pt-at"><span aria-hidden="true">@</span><input class="field" id="st-uid" maxlength="24" value="'+E(pcUserId.get())+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-label="ユーザー名"></div><p class="pt-err" id="st-uide" role="status">ローマ字・数字・_ で、3〜15文字</p><button type="button" class="st-go" id="st-uids">この名前にする</button>')],
   theme:['テーマカラー','list',()=>pcrTheme.html()],
   view:['コーデ一覧の表示','list',()=>card('全身画像がないとき','<label class="pc-app-settings-toggle"><span><strong>代用画像</strong><small>全身画像を未登録のとき、アイテム画像を代わりに表示します。</small></span><input type="checkbox" data-pc-thumbnail-auto '+(pcThumbnailAuto?'checked':'')+' aria-label="代用画像"></label><p class="pc-app-settings-note">優先順位：全身画像 → ワンピース → トップス → ボトムス → シューズ → アクセ。</p>')],
   reg:['登録と編集','list',()=>pcrSettings.html()],
@@ -42,7 +43,7 @@
    card('消す前に、バックアップ','<p class="st-t">リセットしたデータは、バックアップがないともどせません。</p><button type="button" class="st-go sub" data-st-bk="save">先にバックアップを保存</button>')+
    '<button type="button" class="st-go red" data-st="confirm">確認へすすむ</button><p class="st-c">まだ消えません。次の画面でもう一度確認します</p>'],
   confirm:['データをリセット','reset',()=>{
-   const li=what==='view'?['テーマカラー・スタイル・明るさ','一覧の表示や並び方','登録画面の設定（番号の続き・振る順など）']:what==='album'?['保存したきせかえ '+len(LOOKS)+'件','アルバムのブック']:['登録したコーデ '+len(RECS)+'件と、その画像・QR','きせかえアルバム '+len(LOOKS)+'件','名前・テーマなどの設定',...(own()?['クラウドに保存したデータ']:[])];
+   const li=what==='view'?['テーマカラー・スタイル・明るさ','一覧の表示や並び方','登録画面の設定（番号の続き・振る順など）']:what==='album'?['保存したきせかえ '+len(LOOKS)+'件','アルバムのブック']:['登録したコーデ '+len(RECS)+'件と、その画像・QR','きせかえアルバム '+len(LOOKS)+'件','ユーザー名・名前・テーマなどの設定',...(own()?['クラウドに保存したデータ']:[])];
    return card(what==='all'?'本当に、すべて消しますか？':'「'+WHAT[what][0]+'」をリセットしますか？','<p class="st-t">'+(what==='view'?'最初にもどるもの':'消えるもの')+'</p><ul class="st-ul">'+li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
     (what==='view'?'':'<label class="st-op"><input type="checkbox" id="st-ok"><span><b>もどせないことを確認しました</b><small>チェックすると、下のボタンが押せます</small></span></label>'))+
    '<button type="button" class="st-go sub" data-st="reset">やめる</button><button type="button" class="st-go red" id="st-run"'+(what==='view'?'':' disabled')+'>'+(what==='all'?'すべて消す':'リセットする')+'</button><p class="st-c" id="st-msg" role="status"></p>'}]
@@ -85,6 +86,13 @@
   if(w){what=w.dataset.stWhat;content.querySelectorAll('[data-st-what]').forEach(x=>x.setAttribute('aria-checked',x===w));return}
   if(b){pcBackupOpen(false);if(b.dataset.stBk==='load')document.querySelector('.pcbk2 [data-k=pick]')?.closest('section').scrollIntoView();return}
   if(s){show(s.dataset.st);return}
+  if(e.target.closest('#st-uids')){
+   const v=pcUserId.clean(document.getElementById('st-uid').value),m=document.getElementById('st-uide'),er=pcUserId.error(v);
+   if(er){m.textContent=er;document.getElementById('st-uid').setAttribute('aria-invalid','true');return}
+   if(v===pcUserId.get()){show('list');return}
+   try{pcStorage.setItem(pcUserId.KEY,v)}catch(_){m.textContent='保存できませんでした';return}
+   m.textContent='@'+v+' に変えました。画面を読みこみ直します…';setTimeout(()=>location.reload(),900);return;
+  }
   if(e.target.closest('#st-run'))run();
  });
  content.addEventListener('change',e=>{if(e.target.id==='st-ok')document.getElementById('st-run').disabled=!e.target.checked});

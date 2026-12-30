@@ -86,6 +86,18 @@ rep("btns('スキップ','つぎへ','ob-skipname','ob-next')","btns('あとで�
 rep("    root.innerHTML=h;\n    if(ob===1)","    root.innerHTML=h;root.querySelector('.pt-in').insertAdjacentHTML('beforeend','<button type=\"button\" class=\"pt-skip\" data-pt=\"ob-skip\">スキップ</button>');\n    if(ob===1)")
 rep("    if(a==='ob-skipname')","    if(a==='ob-skip'){const v=(root.querySelector('#pt-name')||{}).value;if(v&&v.trim())sset(NAME,v.trim().slice(0,20));mark();finish();return}\n    if(a==='ob-skipname')")
 
+# ユーザー名（必須）。QRに入れる名前なので、決めるまで先へ進めない
+a=t.index("    if(ob===1)h=`");b=t.index("\n",a)
+t=t[:a]+"""    if(ob===1)h=`<div class="pt-in"><div class="pt-kick">${only?'はじめる前に':'STEP 1'}</div><h2>${only?'ユーザー名を決めてね':'あなたのことを教えてね'}</h2><p class="pt-sub">QRコードに入る名前だよ<br>だれのQRかわかって、転載されにくくなるよ</p><label class="pt-lab" for="pt-uid">ユーザー名 <em>必須</em></label><div class="pt-at"><span aria-hidden="true">@</span><input id="pt-uid" class="pt-name" maxlength="24" value="${esc(pcUserId.get())}" placeholder="ribbon_nana" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" enterkeyhint="next" aria-describedby="pt-err"></div><p class="pt-err" id="pt-err" role="status">ローマ字・数字・_ で、3〜15文字</p>${only?'':`<label class="pt-lab" for="pt-name">ホームで呼ぶ名前（なくてもOK）</label><input id="pt-name" class="pt-name" maxlength="20" value="${esc(n)}" placeholder="なまえ" autocomplete="nickname" enterkeyhint="next">`}<div class="pt-grow"></div>${only?'':dots(4,1)}${btns('',only?'これにする':'つぎへ','','ob-next')}</div>`;"""+t[b:]
+rep("  function onboarding(){ob=0;open();drawOb()}","  let only=false;\n  function onboarding(){ob=0;only=false;open();drawOb()}\n  function askId(){ob=1;only=true;open();drawOb()}\n  function takeId(){const i=root.querySelector('#pt-uid'),v=pcUserId.clean(i.value),e=pcUserId.error(v);if(e){root.querySelector('#pt-err').textContent=e;i.setAttribute('aria-invalid','true');i.focus();return false}sset(pcUserId.KEY,v);const n=root.querySelector('#pt-name');if(n)sset(NAME,n.value.trim().slice(0,20));return true}")
+rep("    if(a==='ob-next'){if(ob===1){const v=(root.querySelector('#pt-name')||{}).value||'';sset(NAME,v.trim().slice(0,20))}ob++;drawOb();return}","    if(a==='ob-next'){if(ob===1){if(!takeId())return;if(only){finish();return}}ob++;drawOb();return}")
+rep("    if(a==='ob-skip'){const v=(root.querySelector('#pt-name')||{}).value;if(v&&v.trim())sset(NAME,v.trim().slice(0,20));mark();finish();return}","    if(a==='ob-skip'){mark();if(!pcUserId.get()){askId();return}finish();return}")
+rep("root.innerHTML=h;root.querySelector('.pt-in').insertAdjacentHTML(","root.innerHTML=h;if(ob!==1)root.querySelector('.pt-in').insertAdjacentHTML(")
+rep("const i=root.querySelector('#pt-name');i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();act('ob-next')}})","root.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();act('ob-next')}}))")
+rep("if(!seen())setTimeout(()=>{mark();onboarding()},250)","if(!seen())setTimeout(()=>{mark();onboarding()},250);else if(!pcUserId.get())setTimeout(askId,250)")
+# 登録の途中（まだ保存していない写真）にも名前を重ねる
+rep("    if(refs(o.qr).length>1||work.allQr===o.qr)extra+=","    extra+='<span class=\"pcr-tag uid\">@'+esc(pcUserId.get())+'</span>';\n    if(refs(o.qr).length>1||work.allQr===o.qr)extra+=")
+
 # 下のメニューの絵をそろえる
 I=lambda p:'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 for old,p in [('⌂','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),('▦','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),('＋','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'),('♧','<path d="M8 4q4 3 8 0l1 6 3 10H4l3-10z"/><path d="M7 10h10"/>')]:
@@ -95,6 +107,6 @@ rep(">コーデ<br>アイテム</button><button data-page=\"register\"",">アイ
 i=t.rindex("<script>",0,t.index(" window.pcBackupOpen=open;"))
 t=t[:i]+"<style>\n"+R('style.css')+"</style>\n"+t[i:]
 i=t.rindex('</body>')
-t=t[:i]+R('settings.js')+t[i:]
+t=t[:i]+R('qr-name.js')+R('settings.js')+t[i:]
 rep("<title>Pricoletta | プリコレッタ v3.0</title>",'<title>Pricoletta | プリコレッタ v3.0</title><meta name="claude:search" content="プリコレッタ：コーデやアイテムを写真とQRで登録して、一覧・きせかえ・アルバムで楽しむピンクのコーデ帳アプリ。ホームから前回の続きを開いたり、データのバックアップと復元ができます。設定は一覧から項目を選ぶ形で、データのリセットもあります。"><meta name="pc-app-url" content="'+url+'">')
 open(out,'w',encoding='utf8',newline='').write(t);print('ok',len(t))
