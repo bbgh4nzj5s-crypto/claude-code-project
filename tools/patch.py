@@ -49,6 +49,28 @@ a=t.index("   const c=await B.checkImages(),k=healable(c.missing);if(!k)return;"
 t=t[:a]+R('cloud-heal.js')+t[b:]
 
 rep("   ||(st.img&&st.img.fail>0&&","   ||st.pending||st.unsent||(st.img&&st.img.fail>0&&")
+# 設定：一覧から選ぶ形。前の作りで差しこんでいた項目は止める
+for c in ('pcvb-entry','pcbk-entry'):
+    rep("  const set=content.querySelector('.pc-app-settings');if(!set||set.querySelector('."+c+"'))return;","  return;const set=null;")
+rep("${pickHtml(st.c,'data-pcrtheme-pick')}","<div class=\"st-sw\" data-pcr-notheme>${COLORS.map(([c,n])=>`<button type=\"button\" data-pcrtheme-c=\"${c}\" style=\"background:${c}\" aria-label=\"${n}\" aria-pressed=\"${c===st.c}\"></button>`).join('')}</div>${pickHtml(st.c,'data-pcrtheme-pick')}")
+rep(" window.pcBackup={"," const clearImages=()=>db('readwrite',s=>{s.clear()});\n window.pcBackup={clearImages,")
+rep(" /* ---- はじめる ---- */\n",R('cloud-wipe.js')+" /* ---- はじめる ---- */\n")
+rep("window.pcCloud={paint,","window.pcCloud={paintAll,wipe,purge,paint,")
+rep("  await autoHeal();\n  sync(!meta);","  await autoHeal();\n  await purge().catch(()=>{});\n  sync(!meta);")
+rep("if(m&&st.next&&m.rev===st.next)st.rev=st.next;","if(m&&st.next&&m.rev===st.next)st.rev=st.next;if(m&&(m.wipe||'')!==(st.wipe||'')){st.map={};st.hashes={};st.wipe=m.wipe||''}")
+rep("set({v:1,rev,at:Date.now(),coords:rowsOf(keys)","set({v:1,rev,wipe:st.wipe||'',at:Date.now(),coords:rowsOf(keys)")
+# はじめての案内：いつでもスキップ。一度出したら、もう自動では出さない
+rep("  const sset=(k,v)=>{try{pcStorage.setItem(k,v)}catch(e){}};\n  const userName=","""  const sset=(k,v)=>{try{pcStorage.setItem(k,v)}catch(e){}};
+  /* pricoletta_ で始まる目印は、クラウドとバックアップにも入る */
+  const SEEN='pricoletta_tut_done_v1',mark=()=>{sset(DONE,'1');sset(SEEN,'1')};
+  const seen=()=>{if(sget(DONE)||sget(SEEN))return true;try{return JSON.parse(sget('pricoletta_records_v2')||'[]').length>0}catch(e){return false}};
+  if(sget(DONE)&&!sget(SEEN))mark();
+  const userName=""")
+rep("if(!sget(DONE))setTimeout(onboarding,250)","if(!seen())setTimeout(()=>{mark();onboarding()},250)")
+rep("btns('スキップ','つぎへ','ob-skipname','ob-next')","btns('あとで決める','つぎへ','ob-skipname','ob-next')")
+rep("    root.innerHTML=h;\n    if(ob===1)","    root.innerHTML=h;root.querySelector('.pt-in').insertAdjacentHTML('beforeend','<button type=\"button\" class=\"pt-skip\" data-pt=\"ob-skip\">スキップ</button>');\n    if(ob===1)")
+rep("    if(a==='ob-skipname')","    if(a==='ob-skip'){const v=(root.querySelector('#pt-name')||{}).value;if(v&&v.trim())sset(NAME,v.trim().slice(0,20));mark();finish();return}\n    if(a==='ob-skipname')")
+
 # 下のメニューの絵をそろえる
 I=lambda p:'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 for old,p in [('⌂','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),('▦','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),('＋','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'),('♧','<path d="M8 4q4 3 8 0l1 6 3 10H4l3-10z"/><path d="M7 10h10"/>')]:
@@ -57,5 +79,7 @@ rep(">コーデ<br>アイテム</button><button data-page=\"register\"",">アイ
 # 見た目
 i=t.rindex("<script>",0,t.index(" window.pcBackupOpen=open;"))
 t=t[:i]+"<style>\n"+R('style.css')+"</style>\n"+t[i:]
-rep("<title>Pricoletta | プリコレッタ v3.0</title>",'<title>Pricoletta | プリコレッタ v3.0</title><meta name="claude:search" content="プリコレッタ：コーデやアイテムを写真とQRで登録して、一覧・きせかえ・アルバムで楽しむピンクのコーデ帳アプリ。ホームから前回の続きを開いたり、データのバックアップと復元ができます。"><meta name="pc-app-url" content="'+url+'">')
+i=t.rindex('</body>')
+t=t[:i]+R('settings.js')+t[i:]
+rep("<title>Pricoletta | プリコレッタ v3.0</title>",'<title>Pricoletta | プリコレッタ v3.0</title><meta name="claude:search" content="プリコレッタ：コーデやアイテムを写真とQRで登録して、一覧・きせかえ・アルバムで楽しむピンクのコーデ帳アプリ。ホームから前回の続きを開いたり、データのバックアップと復元ができます。設定は一覧から項目を選ぶ形で、データのリセットもあります。"><meta name="pc-app-url" content="'+url+'">')
 open(out,'w',encoding='utf8',newline='').write(t);print('ok',len(t))
