@@ -98,6 +98,9 @@ rep("if(!seen())setTimeout(()=>{mark();onboarding()},250)","if(!seen())setTimeou
 # 登録の途中（まだ保存していない写真）にも名前を重ねる
 rep("    if(refs(o.qr).length>1||work.allQr===o.qr)extra+=","    extra+='<span class=\"pcr-tag uid\">@'+esc(pcUserId.get())+'</span>';\n    if(refs(o.qr).length>1||work.allQr===o.qr)extra+=")
 
+# 削除の確認で、枚数と「見えていないもの」を知らせる
+rep("confirm('登録データを削除しますか？\\n\\n'+plan.labels.join(","confirm('登録データを'+plan.labels.length+'件、削除しますか？'+(window.pcLpHidden?.()?'\\n（一覧に見えていない '+pcLpHidden()+'件もふくみます）':'')+'\\n\\n'+plan.labels.join(")
+
 # 下のメニューの絵をそろえる
 I=lambda p:'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
 for old,p in [('⌂','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),('▦','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),('＋','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'),('♧','<path d="M8 4q4 3 8 0l1 6 3 10H4l3-10z"/><path d="M7 10h10"/>')]:
@@ -107,6 +110,6 @@ rep(">コーデ<br>アイテム</button><button data-page=\"register\"",">アイ
 i=t.rindex("<script>",0,t.index(" window.pcBackupOpen=open;"))
 t=t[:i]+"<style>\n"+R('style.css')+"</style>\n"+t[i:]
 i=t.rindex('</body>')
-t=t[:i]+R('qr-name.js')+R('settings.js')+t[i:]
+t=t[:i]+R('long-press.js')+R('qr-name.js')+R('settings.js')+t[i:]
 rep("<title>Pricoletta | プリコレッタ v3.0</title>",'<title>Pricoletta | プリコレッタ v3.0</title><meta name="claude:search" content="プリコレッタ：コーデやアイテムを写真とQRで登録して、一覧・きせかえ・アルバムで楽しむピンクのコーデ帳アプリ。ホームから前回の続きを開いたり、データのバックアップと復元ができます。設定は一覧から項目を選ぶ形で、データのリセットもあります。"><meta name="pc-app-url" content="'+url+'">')
 open(out,'w',encoding='utf8',newline='').write(t);print('ok',len(t))

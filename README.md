@@ -7,6 +7,7 @@
 - `tools/home.js` / `open.js` / `style.css` … ホーム、保存・復元の画面、見た目
 - `tools/cloud-*.js` … クラウドの保存と復元（文字が先、画像は続きから）
 - `tools/settings.js` … 設定の一覧と各ページ、データのリセット（クラウド側は `cloud-wipe.js`）
+- `tools/long-press.js` … 長押しの画面（きせかえ・一覧の選択中）
 - `tools/qr-name.js` … QRに @ユーザー名 を入れる（保存してある元の画像は変えない）
 - `tests/` … Playwright での確認
 
@@ -28,6 +29,7 @@ node tests/split-embed.js "$PWD/new.html" /tmp/out
 node tests/autosave.js new.html 写真.png   # 自動保存とクラウド（模擬）
 node tests/settings.js new.html /tmp/out   # 設定・リセット・はじめての案内
 node tests/qr-name.js new.html /tmp/out qrcode.js   # QRの名前（qrcode-generator 1.4.4 の qrcode.js）
+node tests/long-press.js "$PWD/new.html" /tmp/out   # 長押しの画面
 node tests/list-drag.js "$PWD/new.html" /tmp/out   # マイリストの並べ替え
 node tests/visitor.js new.html /tmp/out   # 公開リンクから開いた人・ふつうのWebサイト
 ```
