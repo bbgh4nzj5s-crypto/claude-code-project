@@ -92,3 +92,5 @@
 .pt-err{align-self:stretch;min-height:20px;margin:8px 6px 0;text-align:left;font-size:13px;line-height:1.5;color:#8a5a75}.pt-at:has([aria-invalid])+.pt-err{color:crimson;font-weight:700}
 .st .pt-at .field{padding-left:36px}.st .pt-at>span{left:14px}.st .pt-err{margin:8px 2px 0}
 .pcr-tag.uid{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);max-width:90%;overflow:hidden;background:#ffffff;color:#c23a7c;font-weight:800}
+/* マイリストの並べ替え：つまんだカードが指についてくるように（画面の外に出てしまっていた） */
+.pc-collection-card.pc-collection-drag-ghost{position:fixed;background:#ffffff}

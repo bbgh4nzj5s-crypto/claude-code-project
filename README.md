@@ -28,6 +28,7 @@ node tests/split-embed.js "$PWD/new.html" /tmp/out
 node tests/autosave.js new.html 写真.png   # 自動保存とクラウド（模擬）
 node tests/settings.js new.html /tmp/out   # 設定・リセット・はじめての案内
 node tests/qr-name.js new.html /tmp/out qrcode.js   # QRの名前（qrcode-generator 1.4.4 の qrcode.js）
+node tests/list-drag.js "$PWD/new.html" /tmp/out   # マイリストの並べ替え
 node tests/visitor.js new.html /tmp/out   # 公開リンクから開いた人・ふつうのWebサイト
 ```
 
